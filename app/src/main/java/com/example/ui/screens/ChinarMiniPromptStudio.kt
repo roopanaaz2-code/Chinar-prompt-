@@ -175,7 +175,7 @@ private fun MiniPromptCard(prompt: ChinarMiniPrompt, expanded: Boolean, onToggle
             Spacer(Modifier.height(8.dp))
             Button(
                 onClick = onCopy,
-                Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth(),
                 colors = ButtonDefaults.buttonColors(containerColor = ChinarGold, contentColor = Color(0xFF17120A)),
                 shape = RoundedCornerShape(10.dp)
             ) {
