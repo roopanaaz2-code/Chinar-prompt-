@@ -7,13 +7,9 @@ on:
   pull_request:
     branches: [ "main", "master" ]
   workflow_dispatch:
-  # Keep the signing-key cache active with a weekly maintenance build.
-  schedule:
-    - cron: "23 4 * * 1"
 
 permissions:
   contents: write
-  actions: read
 
 jobs:
   build:
@@ -39,11 +35,9 @@ jobs:
 
       - name: Create debug signing key
         run: |
-          if [ ! -f debug.keystore ]; then
-            keytool -genkey -v -keystore debug.keystore -storepass android \
-              -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 \
-              -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
-          fi
+          keytool -genkey -v -keystore debug.keystore -storepass android \
+            -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 \
+            -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
 
       - name: Build debug APK
         run: ./gradlew assembleDebug --no-daemon
@@ -61,60 +55,35 @@ jobs:
           retention-days: 30
           if-no-files-found: error
 
-      # Do not expose signing material to pull-request jobs.
-      - name: Prepare private signing-key directory
-        if: github.event_name != 'pull_request'
-        run: mkdir -p .chinar-signing
-
-      - name: Restore persistent release signing key
-        id: signing-cache
-        if: github.event_name != 'pull_request'
-        uses: actions/cache/restore@v4
-        with:
-          path: .chinar-signing
-          key: chinar-prompt-release-signing-v1
-
-      - name: Generate release signing key if not cached
-        id: signing
+      # Generate a fresh private key for this run only. Do not cache private keys
+      # or credentials: GitHub warns that anyone able to open a PR may read caches.
+      - name: Generate temporary release signing key
         if: github.event_name != 'pull_request'
         shell: bash
         run: |
           set -euo pipefail
-          KEYSTORE=".chinar-signing/chinar-release.jks"
-          CREDS=".chinar-signing/signing.env"
+          mkdir -p "$RUNNER_TEMP/chinar-signing"
+          STORE_PASS="$(openssl rand -hex 32)"
+          KEY_PASS="$(openssl rand -hex 32)"
+          KEYSTORE="$RUNNER_TEMP/chinar-signing/chinar-release.jks"
 
-          if [ ! -s "$KEYSTORE" ] || [ ! -s "$CREDS" ]; then
-            echo "No reusable signing key found; generating the first Chinar Prompt release key."
-            STORE_PASS="$(openssl rand -hex 32)"
-            KEY_PASS="$(openssl rand -hex 32)"
-            keytool -genkeypair -v \
-              -keystore "$KEYSTORE" \
-              -storetype JKS \
-              -storepass "$STORE_PASS" \
-              -alias upload \
-              -keypass "$KEY_PASS" \
-              -keyalg RSA -keysize 3072 -validity 10000 \
-              -dname "CN=Chinar Prompt, OU=Android, O=Chinar Prompt, C=SA"
-            umask 077
-            {
-              printf 'STORE_PASSWORD=%s\n' "$STORE_PASS"
-              printf 'KEY_PASSWORD=%s\n' "$KEY_PASS"
-            } > "$CREDS"
-          else
-            echo "Reusing the cached Chinar Prompt release signing key."
-          fi
+          echo "::add-mask::$STORE_PASS"
+          echo "::add-mask::$KEY_PASS"
 
-          test -s "$KEYSTORE"
-          test -s "$CREDS"
-          echo "KEYSTORE_PATH=$GITHUB_WORKSPACE/$KEYSTORE" >> "$GITHUB_ENV"
-          cat "$CREDS" >> "$GITHUB_ENV"
+          keytool -genkeypair -v \
+            -keystore "$KEYSTORE" \
+            -storetype JKS \
+            -storepass "$STORE_PASS" \
+            -alias upload \
+            -keypass "$KEY_PASS" \
+            -keyalg RSA -keysize 3072 -validity 10000 \
+            -dname "CN=Chinar Prompt, OU=Android, O=Chinar Prompt, C=SA"
 
-      - name: Save release signing key in Actions cache
-        if: always() && github.event_name != 'pull_request' && steps.signing-cache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v4
-        with:
-          path: .chinar-signing
-          key: chinar-prompt-release-signing-v1
+          {
+            echo "KEYSTORE_PATH=$KEYSTORE"
+            echo "STORE_PASSWORD=$STORE_PASS"
+            echo "KEY_PASSWORD=$KEY_PASS"
+          } >> "$GITHUB_ENV"
 
       - name: Build signed release APK
         if: github.event_name != 'pull_request'
@@ -122,10 +91,14 @@ jobs:
 
       - name: Verify signed release APK
         if: github.event_name != 'pull_request'
+        shell: bash
         run: |
+          set -euo pipefail
           APK="app/build/outputs/apk/release/app-release.apk"
           test -s "$APK"
-          apksigner verify --verbose "$APK"
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          test -x "$APKSIGNER"
+          "$APKSIGNER" verify --verbose "$APK"
           ls -lh "$APK"
 
       - name: Upload release APK
