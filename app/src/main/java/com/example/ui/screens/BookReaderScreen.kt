@@ -72,6 +72,7 @@ import com.example.ui.components.PageTurnContainer
 import com.example.ui.pages.PageDispatcher
 import com.example.ui.theme.ChinarGold
 import com.example.ui.theme.ChinarFlame
+import com.example.ui.screens.ChinarMiniPromptStudio
 
 @Composable
 fun BookReaderScreen(
@@ -97,6 +98,7 @@ fun BookReaderScreen(
     var showAddPromptDialog by remember { mutableStateOf(false) }
     var showPageBgSheet by remember { mutableStateOf(false) }
     var showImageCommandStudio by remember { mutableStateOf(false) }
+    var showChinarMiniPromptStudio by remember { mutableStateOf(false) }
     var isQuickSliderActive by remember { mutableStateOf(false) }
 
     val totalPages = BookRepository.pages.size
@@ -110,9 +112,10 @@ fun BookReaderScreen(
     }
 
     // Handle system back
-    BackHandler(enabled = showImageCommandStudio || showSearchScreen || showBookmarksScreen || showTocSheet || showSettingsDialog || showAddPromptDialog || showPageBgSheet) {
+    BackHandler(enabled = showImageCommandStudio || showChinarMiniPromptStudio || showSearchScreen || showBookmarksScreen || showTocSheet || showSettingsDialog || showAddPromptDialog || showPageBgSheet) {
         when {
             showImageCommandStudio -> showImageCommandStudio = false
+            showChinarMiniPromptStudio -> showChinarMiniPromptStudio = false
             showAddPromptDialog -> showAddPromptDialog = false
             showPageBgSheet -> showPageBgSheet = false
             showSearchScreen -> showSearchScreen = false
@@ -130,7 +133,7 @@ fun BookReaderScreen(
         Scaffold(
             topBar = {
                 AnimatedVisibility(
-                    visible = !isDistractionFree && !showImageCommandStudio,
+                    visible = !isDistractionFree && !showImageCommandStudio && !showChinarMiniPromptStudio,
                     enter = slideInVertically(initialOffsetY = { -it }) + fadeIn(),
                     exit = slideOutVertically(targetOffsetY = { -it }) + fadeOut()
                 ) {
@@ -254,12 +257,26 @@ fun BookReaderScreen(
                         ) {
                             Text("✦  AI IMAGE COMMAND STUDIO  •  1,000 PROMPTS  →", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = ChinarGold)
                         }
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 2.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(Brush.horizontalGradient(listOf(Color(0xFF172A45), Color(0xFF49351C))))
+                                .clickable { showChinarMiniPromptStudio = true }
+                                .padding(horizontal = 12.dp, vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center
+                        ) {
+                            Image(painter = painterResource(id = R.drawable.chinar_tree_logo), contentDescription = "Chinar Prompt logo", modifier = Modifier.size(20.dp).clip(CircleShape))
+                            Spacer(Modifier.width(7.dp))
+                            Text("CHINAR PROMPT  •  MINI ME 55 SCENES  →", fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFFFFD27A))
+                        }
                     }
                 }
             },
             bottomBar = {
                 AnimatedVisibility(
-                    visible = !isDistractionFree,
+                    visible = !isDistractionFree && !showChinarMiniPromptStudio,
                     enter = slideInVertically(initialOffsetY = { it }) + fadeIn(),
                     exit = slideOutVertically(targetOffsetY = { it }) + fadeOut()
                 ) {
@@ -511,6 +528,10 @@ fun BookReaderScreen(
 
         if (showImageCommandStudio) {
             ImageCommandStudio(onClose = { showImageCommandStudio = false })
+        }
+
+        if (showChinarMiniPromptStudio) {
+            ChinarMiniPromptStudio(onClose = { showChinarMiniPromptStudio = false })
         }
 
         // Settings Dialog
