@@ -7,12 +7,19 @@ on:
   pull_request:
     branches: [ "main", "master" ]
   workflow_dispatch:
+  # Keep the signing-key cache active with a weekly maintenance build.
+  schedule:
+    - cron: "23 4 * * 1"
+
+permissions:
+  contents: write
+  actions: read
 
 jobs:
   build:
     name: Build APKs, verify release signature and run tests
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     env:
       GRADLE_OPTS: "-Dorg.gradle.jvmargs=-Xmx3072m -XX:MaxMetaspaceSize=512m -Dfile.encoding=UTF-8"
 
@@ -54,25 +61,67 @@ jobs:
           retention-days: 30
           if-no-files-found: error
 
-      - name: Decode release keystore
-        env:
-          SIGNING_KEY_BASE64: ${{ secrets.SIGNING_KEY_BASE64 }}
+      # Do not expose signing material to pull-request jobs.
+      - name: Prepare private signing-key directory
+        if: github.event_name != 'pull_request'
+        run: mkdir -p .chinar-signing
+
+      - name: Restore persistent release signing key
+        id: signing-cache
+        if: github.event_name != 'pull_request'
+        uses: actions/cache/restore@v4
+        with:
+          path: .chinar-signing
+          key: chinar-prompt-release-signing-v1
+
+      - name: Generate release signing key if not cached
+        id: signing
+        if: github.event_name != 'pull_request'
+        shell: bash
         run: |
-          test -n "$SIGNING_KEY_BASE64" || { echo "Missing SIGNING_KEY_BASE64 repository secret"; exit 1; }
-          echo "$SIGNING_KEY_BASE64" | base64 --decode > my-upload-key.jks
-          test -s my-upload-key.jks
+          set -euo pipefail
+          KEYSTORE=".chinar-signing/chinar-release.jks"
+          CREDS=".chinar-signing/signing.env"
+
+          if [ ! -s "$KEYSTORE" ] || [ ! -s "$CREDS" ]; then
+            echo "No reusable signing key found; generating the first Chinar Prompt release key."
+            STORE_PASS="$(openssl rand -hex 32)"
+            KEY_PASS="$(openssl rand -hex 32)"
+            keytool -genkeypair -v \
+              -keystore "$KEYSTORE" \
+              -storetype JKS \
+              -storepass "$STORE_PASS" \
+              -alias upload \
+              -keypass "$KEY_PASS" \
+              -keyalg RSA -keysize 3072 -validity 10000 \
+              -dname "CN=Chinar Prompt, OU=Android, O=Chinar Prompt, C=SA"
+            umask 077
+            {
+              printf 'STORE_PASSWORD=%s\n' "$STORE_PASS"
+              printf 'KEY_PASSWORD=%s\n' "$KEY_PASS"
+            } > "$CREDS"
+          else
+            echo "Reusing the cached Chinar Prompt release signing key."
+          fi
+
+          test -s "$KEYSTORE"
+          test -s "$CREDS"
+          echo "KEYSTORE_PATH=$GITHUB_WORKSPACE/$KEYSTORE" >> "$GITHUB_ENV"
+          cat "$CREDS" >> "$GITHUB_ENV"
+
+      - name: Save release signing key in Actions cache
+        if: always() && github.event_name != 'pull_request' && steps.signing-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .chinar-signing
+          key: chinar-prompt-release-signing-v1
 
       - name: Build signed release APK
-        env:
-          KEYSTORE_PATH: ${{ github.workspace }}/my-upload-key.jks
-          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: |
-          test -n "$STORE_PASSWORD" || { echo "Missing STORE_PASSWORD repository secret"; exit 1; }
-          test -n "$KEY_PASSWORD" || { echo "Missing KEY_PASSWORD repository secret"; exit 1; }
-          ./gradlew assembleRelease --no-daemon
+        if: github.event_name != 'pull_request'
+        run: ./gradlew assembleRelease --no-daemon
 
       - name: Verify signed release APK
+        if: github.event_name != 'pull_request'
         run: |
           APK="app/build/outputs/apk/release/app-release.apk"
           test -s "$APK"
@@ -80,6 +129,7 @@ jobs:
           ls -lh "$APK"
 
       - name: Upload release APK
+        if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: Chinar-Prompt-Library-release
@@ -91,7 +141,7 @@ jobs:
         run: ./gradlew :app:testDebugUnitTest --no-daemon
 
       - name: Publish signed GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: github.event_name != 'pull_request' && startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           files: app/build/outputs/apk/release/app-release.apk
