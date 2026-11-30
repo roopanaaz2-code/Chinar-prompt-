@@ -72,7 +72,6 @@ import com.example.ui.components.PageTurnContainer
 import com.example.ui.pages.PageDispatcher
 import com.example.ui.theme.ChinarGold
 import com.example.ui.theme.ChinarFlame
-import com.example.ui.screens.ChinarMiniPromptStudio
 
 @Composable
 fun BookReaderScreen(
