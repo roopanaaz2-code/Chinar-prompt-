@@ -27,6 +27,8 @@ import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.SportsEsports
 import androidx.compose.material.icons.filled.Work
 import androidx.compose.material3.Card
+import androidx.compose.foundation.Image
+import androidx.compose.ui.res.painterResource
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -105,7 +107,7 @@ fun AboutDeveloperScreen(onClose: () -> Unit) {
                             .border(2.dp, ChinarGold, CircleShape),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text("SK", color = Color.White, fontSize = 32.sp, fontWeight = FontWeight.Black)
+                        Image(painter = painterResource(id = com.example.R.drawable.salman_profile), contentDescription = "Salman Khan profile photo", modifier = Modifier.size(82.dp).clip(CircleShape))
                     }
                     Spacer(Modifier.height(18.dp))
                     Text(
