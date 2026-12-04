@@ -148,7 +148,8 @@ private fun ImageCommandCard(
     Card(
         modifier = Modifier.fillMaxWidth().clickable(onClick = onToggleExpanded),
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF17132B)),\n        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF6944A0).copy(alpha = 0.55f)),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF17132B)),
+        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF6944A0).copy(alpha = 0.55f)),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Row(modifier = Modifier.padding(10.dp), verticalAlignment = Alignment.Top) {
