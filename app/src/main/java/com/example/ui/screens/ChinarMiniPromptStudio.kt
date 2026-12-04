@@ -154,7 +154,8 @@ private fun MiniPromptCard(prompt: ChinarMiniPrompt, expanded: Boolean, onToggle
     Card(
         Modifier.fillMaxWidth().clickable(onClick = onToggle),
         shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF151329)),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF17132B)),
+        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF41D8B1).copy(alpha = 0.55f)),
         elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
     ) {
         Column(Modifier.padding(12.dp)) {
@@ -176,7 +177,7 @@ private fun MiniPromptCard(prompt: ChinarMiniPrompt, expanded: Boolean, onToggle
             Button(
                 onClick = onCopy,
                 modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.buttonColors(containerColor = ChinarGold, contentColor = Color(0xFF171020)),
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF8C2BFF), contentColor = Color.White),
                 shape = RoundedCornerShape(10.dp)
             ) {
                 Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(15.dp))
