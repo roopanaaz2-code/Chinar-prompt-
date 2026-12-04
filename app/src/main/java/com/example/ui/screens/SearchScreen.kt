@@ -106,7 +106,8 @@ fun SearchScreen(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(Color(0xFF17132B), Color(0xFF24143C), Color(0xFF321A3C))))\n                .padding(horizontal = 12.dp, vertical = 8.dp),
+                .background(androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(Color(0xFF17132B), Color(0xFF24143C), Color(0xFF321A3C))))
+                .padding(horizontal = 12.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(onClick = onClose) {
