@@ -77,7 +77,7 @@ fun ChinarMiniPromptStudio(onClose: () -> Unit) {
 
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         Row(
-            Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface).padding(horizontal = 8.dp, vertical = 9.dp),
+            Modifier.fillMaxWidth().background(Brush.horizontalGradient(listOf(Color(0xFF17132B), Color(0xFF24143C), Color(0xFF321A3C)))).padding(horizontal = 8.dp, vertical = 9.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(onClick = onClose) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back") }
