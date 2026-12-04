@@ -77,7 +77,7 @@ fun ChinarSignatureCollectionsScreen(onClose: () -> Unit) {
 
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         Row(
-            Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface).padding(horizontal = 8.dp, vertical = 9.dp),
+            Modifier.fillMaxWidth().background(Brush.horizontalGradient(listOf(Color(0xFF17132B), Color(0xFF24143C), Color(0xFF321A3C)))).padding(horizontal = 8.dp, vertical = 9.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(onClick = onClose) {
@@ -161,7 +161,7 @@ private fun SignaturePromptCard(
     Card(
         Modifier.fillMaxWidth().clickable(onClick = onToggle),
         shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF151329)),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF17132B)),\n        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF7549A8).copy(alpha = 0.6f)),
         elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
     ) {
         Column(Modifier.padding(13.dp)) {
