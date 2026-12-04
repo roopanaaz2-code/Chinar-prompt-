@@ -134,7 +134,8 @@ fun BookmarksFavoritesScreen(
                     items(favoritedPrompts) { prompt ->
                         Card(
                             shape = RoundedCornerShape(16.dp),
-                            colors = CardDefaults.cardColors(containerColor = Color(0xFF17132B)),\n                            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF6944A0).copy(alpha = 0.55f)),
+                            colors = CardDefaults.cardColors(containerColor = Color(0xFF17132B)),
+                            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF6944A0).copy(alpha = 0.55f)),
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Column(modifier = Modifier.padding(14.dp)) {
