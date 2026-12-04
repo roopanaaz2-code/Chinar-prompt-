@@ -344,25 +344,51 @@ fun BookReaderScreen(
                                 horizontalArrangement = Arrangement.SpaceEvenly,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                @Composable
-                                fun NavItem(label: String, symbol: String, selected: Boolean, action: () -> Unit) {
-                                    Column(
-                                        modifier = Modifier.weight(1f).clip(RoundedCornerShape(15.dp))
-                                            .background(if (selected) Color(0xFF32175D).copy(alpha = 0.9f) else Color.Transparent)
-                                            .clickable(onClick = action).padding(vertical = 7.dp),
-                                        horizontalAlignment = Alignment.CenterHorizontally
-                                    ) {
-                                        Text(symbol, fontSize = if (selected) 21.sp else 18.sp,
-                                            color = if (selected) Color(0xFFE6B8FF) else Color(0xFF9B91B8))
-                                        Text(label, fontSize = 9.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                                            color = if (selected) Color(0xFFE6B8FF) else Color(0xFFAAA3BC))
-                                    }
+                                Column(
+                                    modifier = Modifier.weight(1f).clip(RoundedCornerShape(15.dp))
+                                        .background(if (currentPage == 1) Color(0xFF32175D).copy(alpha = 0.9f) else Color.Transparent)
+                                        .clickable { navigateTo(1) }.padding(vertical = 7.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally
+                                ) {
+                                    Text("⌂", fontSize = if (currentPage == 1) 21.sp else 18.sp, color = if (currentPage == 1) Color(0xFFE6B8FF) else Color(0xFF9B91B8))
+                                    Text("Home", fontSize = 9.sp, fontWeight = if (currentPage == 1) FontWeight.Bold else FontWeight.Medium, color = if (currentPage == 1) Color(0xFFE6B8FF) else Color(0xFFAAA3BC))
                                 }
-                                NavItem("Home", "⌂", currentPage == 1, { navigateTo(1) })
-                                NavItem("Explore", "⌕", showTocSheet || currentPage in 2..totalPages, { showTocSheet = true })
-                                NavItem("Chinar", "🍁", showSignatureCollections, { showSignatureCollections = true })
-                                NavItem("Favorites", "♡", showBookmarksScreen, { showBookmarksScreen = true })
-                                NavItem("More", "☷", showSettingsDialog, { showSettingsDialog = true })
+                                Column(
+                                    modifier = Modifier.weight(1f).clip(RoundedCornerShape(15.dp))
+                                        .background(if (showTocSheet || currentPage in 2..totalPages) Color(0xFF32175D).copy(alpha = 0.9f) else Color.Transparent)
+                                        .clickable { showTocSheet = true }.padding(vertical = 7.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally
+                                ) {
+                                    Text("⌕", fontSize = if (showTocSheet || currentPage in 2..totalPages) 21.sp else 18.sp, color = if (showTocSheet || currentPage in 2..totalPages) Color(0xFFE6B8FF) else Color(0xFF9B91B8))
+                                    Text("Explore", fontSize = 9.sp, fontWeight = if (showTocSheet || currentPage in 2..totalPages) FontWeight.Bold else FontWeight.Medium, color = if (showTocSheet || currentPage in 2..totalPages) Color(0xFFE6B8FF) else Color(0xFFAAA3BC))
+                                }
+                                Column(
+                                    modifier = Modifier.weight(1f).clip(RoundedCornerShape(15.dp))
+                                        .background(if (showSignatureCollections) Color(0xFF32175D).copy(alpha = 0.9f) else Color.Transparent)
+                                        .clickable { showSignatureCollections = true }.padding(vertical = 7.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally
+                                ) {
+                                    Text("🍁", fontSize = if (showSignatureCollections) 21.sp else 18.sp, color = if (showSignatureCollections) Color(0xFFE6B8FF) else Color(0xFF9B91B8))
+                                    Text("Chinar", fontSize = 9.sp, fontWeight = if (showSignatureCollections) FontWeight.Bold else FontWeight.Medium, color = if (showSignatureCollections) Color(0xFFE6B8FF) else Color(0xFFAAA3BC))
+                                }
+                                Column(
+                                    modifier = Modifier.weight(1f).clip(RoundedCornerShape(15.dp))
+                                        .background(if (showBookmarksScreen) Color(0xFF32175D).copy(alpha = 0.9f) else Color.Transparent)
+                                        .clickable { showBookmarksScreen = true }.padding(vertical = 7.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally
+                                ) {
+                                    Text("♡", fontSize = if (showBookmarksScreen) 21.sp else 18.sp, color = if (showBookmarksScreen) Color(0xFFE6B8FF) else Color(0xFF9B91B8))
+                                    Text("Favorites", fontSize = 9.sp, fontWeight = if (showBookmarksScreen) FontWeight.Bold else FontWeight.Medium, color = if (showBookmarksScreen) Color(0xFFE6B8FF) else Color(0xFFAAA3BC))
+                                }
+                                Column(
+                                    modifier = Modifier.weight(1f).clip(RoundedCornerShape(15.dp))
+                                        .background(if (showSettingsDialog) Color(0xFF32175D).copy(alpha = 0.9f) else Color.Transparent)
+                                        .clickable { showSettingsDialog = true }.padding(vertical = 7.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally
+                                ) {
+                                    Text("☷", fontSize = if (showSettingsDialog) 21.sp else 18.sp, color = if (showSettingsDialog) Color(0xFFE6B8FF) else Color(0xFF9B91B8))
+                                    Text("More", fontSize = 9.sp, fontWeight = if (showSettingsDialog) FontWeight.Bold else FontWeight.Medium, color = if (showSettingsDialog) Color(0xFFE6B8FF) else Color(0xFFAAA3BC))
+                                }
                             }
                         }
                     }
