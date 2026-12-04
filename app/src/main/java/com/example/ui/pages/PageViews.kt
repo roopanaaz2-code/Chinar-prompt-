@@ -371,7 +371,8 @@ fun CoverPageView(
 fun StatCard(count: String, label: String, color: Color) {
     Card(
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF17132B)),
+            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF65418D).copy(alpha = 0.55f)),
         modifier = Modifier.width(96.dp)
     ) {
         Column(
@@ -424,7 +425,8 @@ fun HowToAndToc1View(
 
             Card(
                 shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+                colors = CardDefaults.cardColors(containerColor = Color(0xFF17132B)),
+            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF65418D).copy(alpha = 0.55f)),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
@@ -536,7 +538,8 @@ fun Toc2View(
             Spacer(modifier = Modifier.height(16.dp))
             Card(
                 shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+                colors = CardDefaults.cardColors(containerColor = Color(0xFF17132B)),
+            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF65418D).copy(alpha = 0.55f)),
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable { onNavigateToPage(28) }
@@ -580,7 +583,8 @@ fun CategoryCardItem(
     val catColor = Color(category.colorHex)
     Card(
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF17132B)),
+            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF65418D).copy(alpha = 0.55f)),
         modifier = Modifier
             .fillMaxWidth()
             .clickable { onNavigateToPage(category.startPage) }
@@ -782,7 +786,8 @@ fun PromptCard(
 
     Card(
         shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF17132B)),
+            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF65418D).copy(alpha = 0.55f)),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
         modifier = Modifier.fillMaxWidth()
     ) {
