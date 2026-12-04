@@ -238,12 +238,6 @@ fun BookReaderScreen(
                         }
 
 
-                                .padding(horizontal = 12.dp, vertical = 10.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.Center
-                        ) {
-                            Text("✦  CHINAR SIGNATURE COLLECTIONS  •  50 ORIGINAL PROMPTS  →", fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFFFFD27A))
-                        }
 
                         // Thin Progress Bar
                         LinearProgressIndicator(
@@ -256,22 +250,8 @@ fun BookReaderScreen(
                         )
 
 
-                                .padding(horizontal = 12.dp, vertical = 9.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.Center
-                        ) {
-                            Text("✦  AI IMAGE COMMAND STUDIO  •  1,000 PROMPTS  →", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = ChinarGold)
-                        }
 
 
-                                .padding(horizontal = 12.dp, vertical = 10.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.Center
-                        ) {
-                            Image(painter = painterResource(id = R.drawable.chinar_tree_logo), contentDescription = "Chinar Prompt logo", modifier = Modifier.size(20.dp).clip(CircleShape))
-                            Spacer(Modifier.width(7.dp))
-                            Text("CHINAR PROMPT  •  MINI ME 55 SCENES  →", fontSize = 11.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFFFFD27A))
-                        }
                     }
                 }
             },
