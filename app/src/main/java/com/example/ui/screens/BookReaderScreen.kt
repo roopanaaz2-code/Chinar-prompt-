@@ -340,61 +340,29 @@ fun BookReaderScreen(
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(horizontal = 10.dp, vertical = 6.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween,
+                                modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 7.dp),
+                                horizontalArrangement = Arrangement.SpaceEvenly,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                IconButton(
-                                    onClick = { navigateTo(currentPage - 1) },
-                                    enabled = currentPage > 1
-                                ) {
-                                    Icon(
-                                        Icons.AutoMirrored.Filled.ArrowBack,
-                                        contentDescription = "Previous Page",
-                                        tint = if (currentPage > 1) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline
-                                    )
+                                @Composable
+                                fun NavItem(label: String, symbol: String, selected: Boolean, action: () -> Unit) {
+                                    Column(
+                                        modifier = Modifier.weight(1f).clip(RoundedCornerShape(15.dp))
+                                            .background(if (selected) Color(0xFF32175D).copy(alpha = 0.9f) else Color.Transparent)
+                                            .clickable(onClick = action).padding(vertical = 7.dp),
+                                        horizontalAlignment = Alignment.CenterHorizontally
+                                    ) {
+                                        Text(symbol, fontSize = if (selected) 21.sp else 18.sp,
+                                            color = if (selected) Color(0xFFE6B8FF) else Color(0xFF9B91B8))
+                                        Text(label, fontSize = 9.sp, fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                                            color = if (selected) Color(0xFFE6B8FF) else Color(0xFFAAA3BC))
+                                    }
                                 }
-
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    modifier = Modifier
-                                        .clickable { isQuickSliderActive = !isQuickSliderActive }
-                                        .padding(horizontal = 12.dp, vertical = 6.dp)
-                                ) {
-                                    Text(
-                                        text = "Page $currentPage / $totalPages",
-                                        fontWeight = FontWeight.Bold,
-                                        fontSize = 13.sp,
-                                        color = ChinarGold
-                                    )
-                                    Spacer(modifier = Modifier.width(6.dp))
-                                    Text(
-                                        text = if (isQuickSliderActive) "▲" else "▼",
-                                        fontSize = 10.sp,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
-
-                                IconButton(onClick = { isDistractionFree = true }) {
-                                    Icon(
-                                        Icons.Default.Fullscreen,
-                                        contentDescription = "Distraction-free Reading",
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
-
-                                IconButton(
-                                    onClick = { navigateTo(currentPage + 1) },
-                                    enabled = currentPage < totalPages
-                                ) {
-                                    Icon(
-                                        Icons.AutoMirrored.Filled.ArrowForward,
-                                        contentDescription = "Next Page",
-                                        tint = if (currentPage < totalPages) ChinarGold else MaterialTheme.colorScheme.outline
-                                    )
-                                }
+                                NavItem("Home", "⌂", currentPage == 1, { navigateTo(1) })
+                                NavItem("Explore", "⌕", showTocSheet || currentPage in 2..totalPages, { showTocSheet = true })
+                                NavItem("Chinar", "🍁", showSignatureCollections, { showSignatureCollections = true })
+                                NavItem("Favorites", "♡", showBookmarksScreen, { showBookmarksScreen = true })
+                                NavItem("More", "☷", showSettingsDialog, { showSettingsDialog = true })
                             }
                         }
                     }
