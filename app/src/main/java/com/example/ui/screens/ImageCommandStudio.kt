@@ -77,7 +77,7 @@ fun ImageCommandStudio(onClose: () -> Unit) {
 
     Column(modifier = Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
         Row(
-            modifier = Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface).padding(horizontal = 8.dp, vertical = 8.dp),
+            modifier = Modifier.fillMaxWidth().background(Brush.horizontalGradient(listOf(Color(0xFF17132B), Color(0xFF24143C), Color(0xFF321A3C)))).padding(horizontal = 8.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(onClick = onClose) {
@@ -148,7 +148,7 @@ private fun ImageCommandCard(
     Card(
         modifier = Modifier.fillMaxWidth().clickable(onClick = onToggleExpanded),
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF17132B)),\n        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF6944A0).copy(alpha = 0.55f)),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
     ) {
         Row(modifier = Modifier.padding(10.dp), verticalAlignment = Alignment.Top) {
