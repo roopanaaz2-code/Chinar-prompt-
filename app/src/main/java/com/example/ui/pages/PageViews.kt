@@ -101,6 +101,10 @@ fun PageDispatcher(
     onToggleFavoritePrompt: (String) -> Unit,
     onOpenAddPrompt: () -> Unit,
     onOpenBackgroundCustomizer: () -> Unit,
+    onOpenSearch: () -> Unit,
+    onOpenFavorites: () -> Unit,
+    onOpenSignatureCollections: () -> Unit,
+    onOpenMiniPromptStudio: () -> Unit,
     onPromptImageUpdated: (promptId: String, newPath: String?) -> Unit,
     onDeleteCustomPrompt: (promptId: String) -> Unit
 ) {
@@ -134,7 +138,11 @@ fun PageDispatcher(
                 CoverPageView(
                     onStartReading = { onNavigateToPage(2) },
                     onOpenToc = { onNavigateToPage(2) },
-                    onOpenBackgroundCustomizer = onOpenBackgroundCustomizer
+                    onOpenBackgroundCustomizer = onOpenBackgroundCustomizer,
+                    onOpenSearch = onOpenSearch,
+                    onOpenFavorites = onOpenFavorites,
+                    onOpenSignatureCollections = onOpenSignatureCollections,
+                    onOpenMiniPromptStudio = onOpenMiniPromptStudio
                 )
             }
             is PageType.HowToAndToc1 -> {
@@ -181,7 +189,11 @@ fun PageDispatcher(
 fun CoverPageView(
     onStartReading: () -> Unit,
     onOpenToc: () -> Unit,
-    onOpenBackgroundCustomizer: () -> Unit
+    onOpenBackgroundCustomizer: () -> Unit,
+    onOpenSearch: () -> Unit,
+    onOpenFavorites: () -> Unit,
+    onOpenSignatureCollections: () -> Unit,
+    onOpenMiniPromptStudio: () -> Unit
 ) {
     val ink = Color(0xFF080817)
     val violet = Color(0xFF8B35FF)
@@ -202,7 +214,7 @@ fun CoverPageView(
                         Text("Prompt", color = Color(0xFFFFD7FF), fontSize = 38.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 40.sp)
                         Text("Imagine  •  Create  •  Explore", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Medium)
                     }
-                    Surface(color = Color(0xE6101024), shape = RoundedCornerShape(18.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF9C66FF)), modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(12.dp).clickable { onOpenToc() }) {
+                    Surface(color = Color(0xE6101024), shape = RoundedCornerShape(18.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF9C66FF)), modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(12.dp).clickable { onOpenSearch() }) {
                         Row(Modifier.padding(horizontal = 15.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Default.Image, contentDescription = null, tint = Color(0xFFDAB8FF))
                             Spacer(Modifier.width(10.dp))
@@ -221,7 +233,7 @@ fun CoverPageView(
                         Text("Explore all styles", color = Color(0xFFD8CDE8), fontSize = 10.sp)
                     }
                 }
-                Card(shape = RoundedCornerShape(20.dp), modifier = Modifier.weight(1f).height(112.dp).clickable { onOpenToc() }, border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFFFBD55))) {
+                Card(shape = RoundedCornerShape(20.dp), modifier = Modifier.weight(1f).height(112.dp).clickable { onOpenSignatureCollections() }, border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFFFBD55))) {
                     Column(Modifier.fillMaxSize().background(Brush.linearGradient(listOf(Color(0xFF3B2411), Color(0xFF25132D)))).padding(12.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
                         Text("★", fontSize = 27.sp, color = Color(0xFFFFD27A))
                         Text("Chinar Collections", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
@@ -231,14 +243,14 @@ fun CoverPageView(
             }
             Spacer(Modifier.height(10.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-                Card(shape = RoundedCornerShape(20.dp), modifier = Modifier.weight(1f).height(112.dp).clickable { onStartReading() }, border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF41D8B1))) {
+                Card(shape = RoundedCornerShape(20.dp), modifier = Modifier.weight(1f).height(112.dp).clickable { onOpenMiniPromptStudio() }, border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF41D8B1))) {
                     Column(Modifier.fillMaxSize().background(Brush.linearGradient(listOf(Color(0xFF0D3935), Color(0xFF102B50)))).padding(12.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
                         Text("🤖", fontSize = 27.sp)
                         Text("Mini Me Studio", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                         Text("55 creative scenes", color = Color(0xFFD8CDE8), fontSize = 10.sp)
                     }
                 }
-                Card(shape = RoundedCornerShape(20.dp), modifier = Modifier.weight(1f).height(112.dp).clickable { onOpenToc() }, border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFCE79FF))) {
+                Card(shape = RoundedCornerShape(20.dp), modifier = Modifier.weight(1f).height(112.dp).clickable { onOpenFavorites() }, border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFCE79FF))) {
                     Column(Modifier.fillMaxSize().background(Brush.linearGradient(listOf(Color(0xFF271342), Color(0xFF32162E)))).padding(12.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
                         Text("♥", fontSize = 27.sp, color = Color(0xFFCE79FF))
                         Text("My Vault", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
