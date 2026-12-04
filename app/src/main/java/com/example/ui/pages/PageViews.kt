@@ -183,190 +183,82 @@ fun CoverPageView(
     onOpenToc: () -> Unit,
     onOpenBackgroundCustomizer: () -> Unit
 ) {
+    val ink = Color(0xFF080817)
+    val violet = Color(0xFF8B35FF)
+    val magenta = Color(0xFFE23BFF)
     LazyColumn(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = 20.dp, vertical = 16.dp),
+        modifier = Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFF100D24), ink, Color(0xFF160D20)))).padding(horizontal = 14.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         item {
-            Spacer(modifier = Modifier.height(12.dp))
-
-            // Ornate Hero Image Banner
-            Card(
-                shape = RoundedCornerShape(24.dp),
-                elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(210.dp)
-                    .border(1.5.dp, ChinarGold.copy(alpha = 0.5f), RoundedCornerShape(24.dp))
-            ) {
-                Box(modifier = Modifier.fillMaxSize()) {
-                    Image(
-                        painter = painterResource(id = R.drawable.img_chinar_hero),
-                        contentDescription = "Chinar Book Cover Artwork",
-                        modifier = Modifier.fillMaxSize(),
-                        contentScale = ContentScale.Crop
-                    )
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .background(
-                                Brush.verticalGradient(
-                                    listOf(
-                                        Color.Transparent,
-                                        Color.Black.copy(alpha = 0.65f)
-                                    )
-                                )
-                            )
-                    )
-                    Row(
-                        modifier = Modifier
-                            .align(Alignment.BottomStart)
-                            .padding(16.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Image(
-                            painter = painterResource(id = R.drawable.chinar_tree_logo),
-                            contentDescription = "Chinar Tree Logo",
-                            modifier = Modifier
-                                .size(36.dp)
-                                .clip(CircleShape)
-                                .border(1.dp, ChinarGold, CircleShape)
-                        )
-                        Spacer(modifier = Modifier.width(10.dp))
-                        Text(
-                            text = "ROYAL CHINAR EDITION",
-                            color = ChinarGold,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold,
-                            letterSpacing = 1.2.sp
-                        )
+            Spacer(Modifier.height(8.dp))
+            Card(shape = RoundedCornerShape(28.dp), modifier = Modifier.fillMaxWidth().height(300.dp).border(1.dp, Color(0xFFB88BFF), RoundedCornerShape(28.dp))) {
+                Box(Modifier.fillMaxSize()) {
+                    Image(painter = painterResource(id = R.drawable.img_chinar_hero), contentDescription = "Chinar mountain landscape", modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                    Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0x22000000), Color(0x33000000), ink.copy(alpha = 0.94f)))))
+                    Column(Modifier.align(Alignment.TopCenter).padding(top = 18.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Image(painter = painterResource(id = R.drawable.chinar_tree_logo), contentDescription = "Chinar leaf", modifier = Modifier.size(82.dp))
+                        Text("Chinar", color = Color(0xFFFFD7FF), fontSize = 42.sp, fontWeight = FontWeight.Black, lineHeight = 42.sp)
+                        Text("Prompt", color = Color(0xFFFFD7FF), fontSize = 38.sp, fontWeight = FontWeight.ExtraBold, lineHeight = 40.sp)
+                        Text("Imagine  •  Create  •  Explore", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Medium)
+                    }
+                    Surface(color = Color(0xE6101024), shape = RoundedCornerShape(18.dp), border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF9C66FF)), modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(12.dp).clickable { onOpenToc() }) {
+                        Row(Modifier.padding(horizontal = 15.dp, vertical = 13.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Default.Image, contentDescription = null, tint = Color(0xFFDAB8FF))
+                            Spacer(Modifier.width(10.dp))
+                            Text("Search prompts and explore categories…", color = Color(0xFFE7DFF4), fontSize = 13.sp, modifier = Modifier.weight(1f))
+                            Text("⌕", color = Color.White, fontSize = 22.sp)
+                        }
                     }
                 }
             }
-
-            Spacer(modifier = Modifier.height(24.dp))
-
-            Text(
-                text = "THE MODERN AI\nPROMPT BOOK",
-                style = MaterialTheme.typography.headlineMedium.copy(
-                    fontWeight = FontWeight.ExtraBold,
-                    letterSpacing = 1.sp,
-                    lineHeight = 34.sp
-                ),
-                color = MaterialTheme.colorScheme.onBackground,
-                textAlign = TextAlign.Center
-            )
-
-            Spacer(modifier = Modifier.height(10.dp))
-
-            Text(
-                text = "100+ Ready-to-Use IMAGE & VIDEO Prompts",
-                style = MaterialTheme.typography.titleMedium.copy(
-                    fontWeight = FontWeight.Bold
-                ),
-                color = ChinarFlame,
-                textAlign = TextAlign.Center
-            )
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            Text(
-                text = "A practical collection for photorealism, cinematic scenes, miniature worlds, product shots, travel, creators, and motion.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(horizontal = 16.dp)
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            Surface(
-                color = MaterialTheme.colorScheme.surfaceVariant,
-                shape = RoundedCornerShape(12.dp),
-                border = androidx.compose.foundation.BorderStroke(1.dp, ChinarGold.copy(alpha = 0.3f))
-            ) {
-                Text(
-                    text = "VERTICAL-FIRST • COPY • CUSTOMIZE • CREATE",
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = ChinarGold,
-                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
-                    textAlign = TextAlign.Center
-                )
-            }
-
-            Spacer(modifier = Modifier.height(28.dp))
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceEvenly
-            ) {
-                StatCard(count = "28", label = "Pages", color = ChinarGold)
-                StatCard(count = "119+", label = "Prompts", color = ChinarFlame)
-                StatCard(count = "12", label = "Categories", color = ChinarCrimson)
-            }
-
-            Spacer(modifier = Modifier.height(28.dp))
-
-            Button(
-                onClick = onStartReading,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(54.dp),
-                shape = RoundedCornerShape(16.dp),
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = ChinarGold,
-                    contentColor = Color(0xFF1E1000)
-                ),
-                elevation = ButtonDefaults.buttonElevation(defaultElevation = 6.dp)
-            ) {
-                Icon(Icons.Default.MenuBook, contentDescription = null)
-                Spacer(modifier = Modifier.width(10.dp))
-                Text(
-                    text = "Start Reading Book",
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                OutlinedButton(
-                    onClick = onOpenToc,
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(48.dp),
-                    shape = RoundedCornerShape(14.dp)
-                ) {
-                    Icon(Icons.Default.AutoAwesome, contentDescription = null, tint = ChinarGold, modifier = Modifier.size(16.dp))
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text("Contents", color = MaterialTheme.colorScheme.onBackground, fontSize = 13.sp)
+            Spacer(Modifier.height(14.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+                @Composable
+                fun HomeTile(title: String, subtitle: String, symbol: String, colors: List<Color>, action: () -> Unit) {
+                    Card(shape = RoundedCornerShape(20.dp), modifier = Modifier.weight(1f).height(112.dp).clickable(onClick = action), colors = CardDefaults.cardColors(containerColor = colors.first()), border = androidx.compose.foundation.BorderStroke(1.dp, colors.last())) {
+                        Column(Modifier.fillMaxSize().background(Brush.linearGradient(colors)).padding(12.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(symbol, fontSize = 27.sp)
+                            Text(title, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                            Text(subtitle, color = Color(0xFFD8CDE8), fontSize = 10.sp, textAlign = TextAlign.Center)
+                        }
+                    }
                 }
-
-                OutlinedButton(
-                    onClick = onOpenBackgroundCustomizer,
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(48.dp),
-                    shape = RoundedCornerShape(14.dp)
-                ) {
-                    Icon(Icons.Default.Wallpaper, contentDescription = null, tint = ChinarFlame, modifier = Modifier.size(16.dp))
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text("Change BG", color = MaterialTheme.colorScheme.onBackground, fontSize = 13.sp)
+                HomeTile("Prompt Categories", "Explore all styles", "▦", listOf(Color(0xFF25104B), Color(0xFF102B50), Color(0xFF9A5CFF))) { onOpenToc() }
+                HomeTile("Chinar Collections", "50 original prompts", "★", listOf(Color(0xFF3B2411), Color(0xFF25132D), Color(0xFFFFBD55))) { onOpenToc() }
+            }
+            Spacer(Modifier.height(10.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+                HomeTile("Mini Me Studio", "55 creative scenes", "🤖", listOf(Color(0xFF0D3935), Color(0xFF102B50), Color(0xFF41D8B1))) { onStartReading() }
+                HomeTile("My Vault", "Saved prompts & pages", "♥", listOf(Color(0xFF271342), Color(0xFF32162E), Color(0xFFCE79FF))) { onOpenToc() }
+            }
+            Spacer(Modifier.height(12.dp))
+            Card(shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth().clickable { onOpenToc() }.border(1.dp, Color(0xFFFFC45B), RoundedCornerShape(20.dp))) {
+                Row(Modifier.background(Brush.horizontalGradient(listOf(Color(0xFF5B1D18), Color(0xFF21132C), Color(0xFF5A3416)))).padding(15.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Image(painter = painterResource(id = R.drawable.chinar_tree_logo), contentDescription = null, modifier = Modifier.size(48.dp))
+                    Column(Modifier.weight(1f).padding(horizontal = 10.dp)) {
+                        Text("CHINAR SIGNATURE COLLECTIONS", color = Color(0xFFFFD27A), fontSize = 12.sp, fontWeight = FontWeight.ExtraBold)
+                        Text("50 Original Prompts • Premium Creativity", color = Color.White, fontSize = 11.sp)
+                    }
+                    Text("➜", color = Color(0xFFFFD27A), fontSize = 24.sp)
                 }
             }
-
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(Modifier.height(18.dp))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                Text("119+ Prompts", color = Color(0xFFFFD27A), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                Text("12 Categories", color = Color(0xFFE2B8FF), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                Text("Made for creators", color = Color(0xFFB6E9FF), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            }
+            Spacer(Modifier.height(16.dp))
+            OutlinedButton(onClick = onOpenBackgroundCustomizer, modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(15.dp)) {
+                Icon(Icons.Default.Wallpaper, contentDescription = null, tint = Color(0xFFFFC45B))
+                Spacer(Modifier.width(8.dp))
+                Text("Personalize Home Background", color = Color.White)
+            }
+            Spacer(Modifier.height(28.dp))
         }
     }
 }
-
 @Composable
 fun StatCard(count: String, label: String, color: Color) {
     Card(
