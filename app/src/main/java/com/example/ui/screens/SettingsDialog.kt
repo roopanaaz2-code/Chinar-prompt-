@@ -56,7 +56,8 @@ fun SettingsDialog(
     onReducedMotionChange: (Boolean) -> Unit,
     currentPage: Int,
     totalPages: Int,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    onOpenDeveloper: () -> Unit
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val progress = (currentPage.toFloat() / totalPages.toFloat()).coerceIn(0f, 1f)
@@ -237,6 +238,27 @@ fun SettingsDialog(
                         )
                     )
                 }
+            }
+
+            Spacer(modifier = Modifier.height(18.dp))
+
+            Button(
+                onClick = {
+                    onDismiss()
+                    onOpenDeveloper()
+                },
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(14.dp),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = ChinarGold,
+                    contentColor = Color(0xFF1E1000)
+                )
+            ) {
+                Text(
+                    text = "✦  ABOUT DEVELOPER",
+                    fontWeight = FontWeight.ExtraBold,
+                    letterSpacing = 1.sp
+                )
             }
 
             Spacer(modifier = Modifier.height(24.dp))
