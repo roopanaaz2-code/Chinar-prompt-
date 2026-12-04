@@ -186,7 +186,7 @@ private fun SignaturePromptCard(
             Button(
                 onClick = onCopy,
                 modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.buttonColors(containerColor = ChinarGold, contentColor = Color(0xFF17120A)),
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF8C2BFF), contentColor = Color.White),
                 shape = RoundedCornerShape(10.dp)
             ) {
                 Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(15.dp))
