@@ -9,10 +9,10 @@ val ChinarGold = Color(0xFFFFB703)
 val ChinarFlame = Color(0xFFE76F51)
 
 // Dark Navy Palette
-val DarkNavyBackground = Color(0xFF090E1E)
-val DarkNavySurface = Color(0xFF11182E)
-val DarkNavySurfaceVariant = Color(0xFF1B2440)
-val DarkNavyBorder = Color(0xFF263255)
+val DarkNavyBackground = Color(0xFF070817)
+val DarkNavySurface = Color(0xFF101126)
+val DarkNavySurfaceVariant = Color(0xFF191832)
+val DarkNavyBorder = Color(0xFF39305F)
 val DarkNavyTextPrimary = Color(0xFFF1F5F9)
 val DarkNavyTextSecondary = Color(0xFF94A3B8)
 
@@ -31,6 +31,10 @@ val AmoledSurfaceVariant = Color(0xFF141724)
 val AmoledBorder = Color(0xFF22273D)
 
 // Accents
-val AccentPurple = Color(0xFF8B5CF6)
+val AccentPurple = Color(0xFF9B5CFF)
+val NeonMagenta = Color(0xFFFF3FA4)
+val ChinarMidnight = Color(0xFF08091A)
+val ChinarCard = Color(0xFF141329)
+val ChinarGoldSoft = Color(0xFFFFD27A)
 val AccentCyan = Color(0xFF06B6D4)
 val AccentGreen = Color(0xFF10B981)
