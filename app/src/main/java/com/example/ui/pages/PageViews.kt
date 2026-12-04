@@ -214,23 +214,37 @@ fun CoverPageView(
             }
             Spacer(Modifier.height(14.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-                @Composable
-                fun HomeTile(title: String, subtitle: String, symbol: String, colors: List<Color>, action: () -> Unit) {
-                    Card(shape = RoundedCornerShape(20.dp), modifier = Modifier.weight(1f).height(112.dp).clickable(onClick = action), colors = CardDefaults.cardColors(containerColor = colors.first()), border = androidx.compose.foundation.BorderStroke(1.dp, colors.last())) {
-                        Column(Modifier.fillMaxSize().background(Brush.linearGradient(colors)).padding(12.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(symbol, fontSize = 27.sp)
-                            Text(title, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
-                            Text(subtitle, color = Color(0xFFD8CDE8), fontSize = 10.sp, textAlign = TextAlign.Center)
-                        }
+                Card(shape = RoundedCornerShape(20.dp), modifier = Modifier.weight(1f).height(112.dp).clickable { onOpenToc() }, border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF9A5CFF))) {
+                    Column(Modifier.fillMaxSize().background(Brush.linearGradient(listOf(Color(0xFF25104B), Color(0xFF102B50)))).padding(12.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text("▦", fontSize = 27.sp)
+                        Text("Prompt Categories", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                        Text("Explore all styles", color = Color(0xFFD8CDE8), fontSize = 10.sp)
                     }
                 }
-                HomeTile("Prompt Categories", "Explore all styles", "▦", listOf(Color(0xFF25104B), Color(0xFF102B50), Color(0xFF9A5CFF))) { onOpenToc() }
-                HomeTile("Chinar Collections", "50 original prompts", "★", listOf(Color(0xFF3B2411), Color(0xFF25132D), Color(0xFFFFBD55))) { onOpenToc() }
+                Card(shape = RoundedCornerShape(20.dp), modifier = Modifier.weight(1f).height(112.dp).clickable { onOpenToc() }, border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFFFBD55))) {
+                    Column(Modifier.fillMaxSize().background(Brush.linearGradient(listOf(Color(0xFF3B2411), Color(0xFF25132D)))).padding(12.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text("★", fontSize = 27.sp, color = Color(0xFFFFD27A))
+                        Text("Chinar Collections", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center)
+                        Text("50 original prompts", color = Color(0xFFD8CDE8), fontSize = 10.sp)
+                    }
+                }
             }
             Spacer(Modifier.height(10.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-                HomeTile("Mini Me Studio", "55 creative scenes", "🤖", listOf(Color(0xFF0D3935), Color(0xFF102B50), Color(0xFF41D8B1))) { onStartReading() }
-                HomeTile("My Vault", "Saved prompts & pages", "♥", listOf(Color(0xFF271342), Color(0xFF32162E), Color(0xFFCE79FF))) { onOpenToc() }
+                Card(shape = RoundedCornerShape(20.dp), modifier = Modifier.weight(1f).height(112.dp).clickable { onStartReading() }, border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF41D8B1))) {
+                    Column(Modifier.fillMaxSize().background(Brush.linearGradient(listOf(Color(0xFF0D3935), Color(0xFF102B50)))).padding(12.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text("🤖", fontSize = 27.sp)
+                        Text("Mini Me Studio", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                        Text("55 creative scenes", color = Color(0xFFD8CDE8), fontSize = 10.sp)
+                    }
+                }
+                Card(shape = RoundedCornerShape(20.dp), modifier = Modifier.weight(1f).height(112.dp).clickable { onOpenToc() }, border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFFCE79FF))) {
+                    Column(Modifier.fillMaxSize().background(Brush.linearGradient(listOf(Color(0xFF271342), Color(0xFF32162E)))).padding(12.dp), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text("♥", fontSize = 27.sp, color = Color(0xFFCE79FF))
+                        Text("My Vault", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                        Text("Saved prompts & pages", color = Color(0xFFD8CDE8), fontSize = 10.sp)
+                    }
+                }
             }
             Spacer(Modifier.height(12.dp))
             Card(shape = RoundedCornerShape(20.dp), modifier = Modifier.fillMaxWidth().clickable { onOpenToc() }.border(1.dp, Color(0xFFFFC45B), RoundedCornerShape(20.dp))) {
