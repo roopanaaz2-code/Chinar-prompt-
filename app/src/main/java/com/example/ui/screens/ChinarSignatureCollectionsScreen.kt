@@ -161,7 +161,8 @@ private fun SignaturePromptCard(
     Card(
         Modifier.fillMaxWidth().clickable(onClick = onToggle),
         shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF17132B)),\n        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF7549A8).copy(alpha = 0.6f)),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF17132B)),
+        border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF7549A8).copy(alpha = 0.6f)),
         elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
     ) {
         Column(Modifier.padding(13.dp)) {
