@@ -143,7 +143,7 @@ fun BookReaderScreen(
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .background(MaterialTheme.colorScheme.surface)
+                            .background(Brush.verticalGradient(listOf(Color(0xFF17132B), Color(0xFF0D0E20), Color(0xFF101126))))
                     ) {
                         Row(
                             modifier = Modifier
@@ -240,7 +240,7 @@ fun BookReaderScreen(
                         Row(
                             modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 2.dp)
                                 .clip(RoundedCornerShape(10.dp))
-                                .background(Brush.horizontalGradient(listOf(Color(0xFF382B18), Color(0xFF6B4A20), Color(0xFF243B36))))
+                                .background(Brush.horizontalGradient(listOf(Color(0xFF32175D), Color(0xFF7B286D), Color(0xFF6B4A20))))
                                 .clickable { showSignatureCollections = true }
                                 .padding(horizontal = 12.dp, vertical = 10.dp),
                             verticalAlignment = Alignment.CenterVertically,
@@ -264,7 +264,7 @@ fun BookReaderScreen(
                                 .fillMaxWidth()
                                 .padding(horizontal = 12.dp, vertical = 6.dp)
                                 .clip(RoundedCornerShape(10.dp))
-                                .background(ChinarGold.copy(alpha = 0.13f))
+                                .background(Brush.horizontalGradient(listOf(Color(0xFF241644), Color(0xFF3A1B4D), Color(0xFF241C30))))
                                 .clickable { showImageCommandStudio = true }
                                 .padding(horizontal = 12.dp, vertical = 9.dp),
                             verticalAlignment = Alignment.CenterVertically,
@@ -276,7 +276,7 @@ fun BookReaderScreen(
                         Row(
                             modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 2.dp)
                                 .clip(RoundedCornerShape(10.dp))
-                                .background(Brush.horizontalGradient(listOf(Color(0xFF172A45), Color(0xFF49351C))))
+                                .background(Brush.horizontalGradient(listOf(Color(0xFF21143D), Color(0xFF4A1D52), Color(0xFF49351C))))
                                 .clickable { showChinarMiniPromptStudio = true }
                                 .padding(horizontal = 12.dp, vertical = 10.dp),
                             verticalAlignment = Alignment.CenterVertically,
@@ -334,8 +334,8 @@ fun BookReaderScreen(
                         // Floating Pill Bar
                         Surface(
                             shape = RoundedCornerShape(24.dp),
-                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.95f),
-                            border = androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)),
+                            color = Color(0xFF17152D),
+                            border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF8C5BEA).copy(alpha = 0.38f)),
                             shadowElevation = 8.dp,
                             modifier = Modifier.fillMaxWidth()
                         ) {
