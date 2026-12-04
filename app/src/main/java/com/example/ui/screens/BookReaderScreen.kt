@@ -98,6 +98,7 @@ fun BookReaderScreen(
     var showPageBgSheet by remember { mutableStateOf(false) }
     var showImageCommandStudio by remember { mutableStateOf(false) }
     var showChinarMiniPromptStudio by remember { mutableStateOf(false) }
+    var showSignatureCollections by remember { mutableStateOf(false) }
     var isQuickSliderActive by remember { mutableStateOf(false) }
 
     val totalPages = BookRepository.pages.size
@@ -111,10 +112,11 @@ fun BookReaderScreen(
     }
 
     // Handle system back
-    BackHandler(enabled = showImageCommandStudio || showChinarMiniPromptStudio || showSearchScreen || showBookmarksScreen || showTocSheet || showSettingsDialog || showAddPromptDialog || showPageBgSheet) {
+    BackHandler(enabled = showImageCommandStudio || showChinarMiniPromptStudio || showSignatureCollections || showSearchScreen || showBookmarksScreen || showTocSheet || showSettingsDialog || showAddPromptDialog || showPageBgSheet) {
         when {
             showImageCommandStudio -> showImageCommandStudio = false
             showChinarMiniPromptStudio -> showChinarMiniPromptStudio = false
+            showSignatureCollections -> showSignatureCollections = false
             showAddPromptDialog -> showAddPromptDialog = false
             showPageBgSheet -> showPageBgSheet = false
             showSearchScreen -> showSearchScreen = false
@@ -132,7 +134,7 @@ fun BookReaderScreen(
         Scaffold(
             topBar = {
                 AnimatedVisibility(
-                    visible = !isDistractionFree && !showImageCommandStudio && !showChinarMiniPromptStudio,
+                    visible = !isDistractionFree && !showImageCommandStudio && !showChinarMiniPromptStudio && !showSignatureCollections,
                     enter = slideInVertically(initialOffsetY = { -it }) + fadeIn(),
                     exit = slideOutVertically(targetOffsetY = { -it }) + fadeOut()
                 ) {
@@ -233,6 +235,18 @@ fun BookReaderScreen(
                             }
                         }
 
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 2.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(Brush.horizontalGradient(listOf(Color(0xFF382B18), Color(0xFF6B4A20), Color(0xFF243B36))))
+                                .clickable { showSignatureCollections = true }
+                                .padding(horizontal = 12.dp, vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center
+                        ) {
+                            Text("✦  CHINAR SIGNATURE COLLECTIONS  •  50 ORIGINAL PROMPTS  →", fontSize = 10.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFFFFD27A))
+                        }
+
                         // Thin Progress Bar
                         LinearProgressIndicator(
                             progress = { currentPage.toFloat() / totalPages.toFloat() },
@@ -275,7 +289,7 @@ fun BookReaderScreen(
             },
             bottomBar = {
                 AnimatedVisibility(
-                    visible = !isDistractionFree && !showChinarMiniPromptStudio,
+                    visible = !isDistractionFree && !showChinarMiniPromptStudio && !showSignatureCollections,
                     enter = slideInVertically(initialOffsetY = { it }) + fadeIn(),
                     exit = slideOutVertically(targetOffsetY = { it }) + fadeOut()
                 ) {
@@ -531,6 +545,10 @@ fun BookReaderScreen(
 
         if (showChinarMiniPromptStudio) {
             ChinarMiniPromptStudio(onClose = { showChinarMiniPromptStudio = false })
+        }
+
+        if (showSignatureCollections) {
+            ChinarSignatureCollectionsScreen(onClose = { showSignatureCollections = false })
         }
 
         // Settings Dialog
