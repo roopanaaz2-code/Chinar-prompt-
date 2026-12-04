@@ -96,7 +96,7 @@ fun ChinarMiniPromptStudio(onClose: () -> Unit) {
         Box(
             Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp)
                 .clip(RoundedCornerShape(16.dp))
-                .background(Brush.linearGradient(listOf(Color(0xFF172A45), Color(0xFF49351C))))
+                .background(Brush.linearGradient(listOf(Color(0xFF21143D), Color(0xFF4A1D52), Color(0xFF49351C))))
                 .padding(14.dp)
         ) {
             Column {
@@ -153,15 +153,15 @@ fun ChinarMiniPromptStudio(onClose: () -> Unit) {
 private fun MiniPromptCard(prompt: ChinarMiniPrompt, expanded: Boolean, onToggle: () -> Unit, onCopy: () -> Unit) {
     Card(
         Modifier.fillMaxWidth().clickable(onClick = onToggle),
-        shape = RoundedCornerShape(15.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF151329)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
     ) {
         Column(Modifier.padding(12.dp)) {
             Row(verticalAlignment = Alignment.Top) {
                 Box(
                     Modifier.size(48.dp).clip(RoundedCornerShape(12.dp))
-                        .background(Brush.linearGradient(listOf(Color(0xFF243B59), Color(0xFF9B7130)))),
+                        .background(Brush.linearGradient(listOf(Color(0xFF6D35B5), Color(0xFFB32D83), Color(0xFF9B7130)))),
                     contentAlignment = Alignment.Center
                 ) { Text("✦", fontSize = 25.sp, color = Color(0xFFFFD27A)) }
                 Spacer(Modifier.width(10.dp))
@@ -176,7 +176,7 @@ private fun MiniPromptCard(prompt: ChinarMiniPrompt, expanded: Boolean, onToggle
             Button(
                 onClick = onCopy,
                 modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.buttonColors(containerColor = ChinarGold, contentColor = Color(0xFF17120A)),
+                colors = ButtonDefaults.buttonColors(containerColor = ChinarGold, contentColor = Color(0xFF171020)),
                 shape = RoundedCornerShape(10.dp)
             ) {
                 Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(15.dp))
