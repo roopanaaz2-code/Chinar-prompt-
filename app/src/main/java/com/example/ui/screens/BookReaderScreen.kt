@@ -443,6 +443,10 @@ fun BookReaderScreen(
                         },
                         onOpenAddPrompt = { showAddPromptDialog = true },
                         onOpenBackgroundCustomizer = { showPageBgSheet = true },
+                        onOpenSearch = { showSearchScreen = true },
+                        onOpenFavorites = { showBookmarksScreen = true },
+                        onOpenSignatureCollections = { showSignatureCollections = true },
+                        onOpenMiniPromptStudio = { showChinarMiniPromptStudio = true },
                         onPromptImageUpdated = { promptId, newPath ->
                             customPrompts = prefs.getCustomPrompts()
                         },
