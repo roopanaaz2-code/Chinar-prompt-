@@ -94,6 +94,7 @@ fun BookReaderScreen(
     var showSearchScreen by remember { mutableStateOf(false) }
     var showBookmarksScreen by remember { mutableStateOf(false) }
     var showSettingsDialog by remember { mutableStateOf(false) }
+    var showAboutDeveloper by remember { mutableStateOf(false) }
     var showAddPromptDialog by remember { mutableStateOf(false) }
     var showPageBgSheet by remember { mutableStateOf(false) }
     var showImageCommandStudio by remember { mutableStateOf(false) }
@@ -112,7 +113,7 @@ fun BookReaderScreen(
     }
 
     // Handle system back
-    BackHandler(enabled = showImageCommandStudio || showChinarMiniPromptStudio || showSignatureCollections || showSearchScreen || showBookmarksScreen || showTocSheet || showSettingsDialog || showAddPromptDialog || showPageBgSheet) {
+    BackHandler(enabled = showImageCommandStudio || showChinarMiniPromptStudio || showSignatureCollections || showSearchScreen || showBookmarksScreen || showTocSheet || showSettingsDialog || showAboutDeveloper || showAddPromptDialog || showPageBgSheet) {
         when {
             showImageCommandStudio -> showImageCommandStudio = false
             showChinarMiniPromptStudio -> showChinarMiniPromptStudio = false
@@ -122,6 +123,7 @@ fun BookReaderScreen(
             showSearchScreen -> showSearchScreen = false
             showBookmarksScreen -> showBookmarksScreen = false
             showTocSheet -> showTocSheet = false
+            showAboutDeveloper -> showAboutDeveloper = false
             showSettingsDialog -> showSettingsDialog = false
         }
     }
@@ -551,6 +553,10 @@ fun BookReaderScreen(
             ChinarSignatureCollectionsScreen(onClose = { showSignatureCollections = false })
         }
 
+        if (showAboutDeveloper) {
+            AboutDeveloperScreen(onClose = { showAboutDeveloper = false })
+        }
+
         // Settings Dialog
         if (showSettingsDialog) {
             SettingsDialog(
@@ -571,7 +577,8 @@ fun BookReaderScreen(
                 },
                 currentPage = currentPage,
                 totalPages = totalPages,
-                onDismiss = { showSettingsDialog = false }
+                onDismiss = { showSettingsDialog = false },
+                onOpenDeveloper = { showAboutDeveloper = true }
             )
         }
     }
