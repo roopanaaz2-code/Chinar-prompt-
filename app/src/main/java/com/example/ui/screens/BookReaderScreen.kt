@@ -237,11 +237,7 @@ fun BookReaderScreen(
                             }
                         }
 
-                        Row(
-                            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 2.dp)
-                                .clip(RoundedCornerShape(10.dp))
-                                .background(Brush.horizontalGradient(listOf(Color(0xFF32175D), Color(0xFF7B286D), Color(0xFF6B4A20))))
-                                .clickable { showSignatureCollections = true }
+
                                 .padding(horizontal = 12.dp, vertical = 10.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.Center
@@ -259,13 +255,7 @@ fun BookReaderScreen(
                             trackColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.15f)
                         )
 
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 12.dp, vertical = 6.dp)
-                                .clip(RoundedCornerShape(10.dp))
-                                .background(Brush.horizontalGradient(listOf(Color(0xFF241644), Color(0xFF3A1B4D), Color(0xFF241C30))))
-                                .clickable { showImageCommandStudio = true }
+
                                 .padding(horizontal = 12.dp, vertical = 9.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.Center
@@ -273,11 +263,7 @@ fun BookReaderScreen(
                             Text("✦  AI IMAGE COMMAND STUDIO  •  1,000 PROMPTS  →", fontSize = 11.sp, fontWeight = FontWeight.Bold, color = ChinarGold)
                         }
 
-                        Row(
-                            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 2.dp)
-                                .clip(RoundedCornerShape(10.dp))
-                                .background(Brush.horizontalGradient(listOf(Color(0xFF21143D), Color(0xFF4A1D52), Color(0xFF49351C))))
-                                .clickable { showChinarMiniPromptStudio = true }
+
                                 .padding(horizontal = 12.dp, vertical = 10.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.Center
