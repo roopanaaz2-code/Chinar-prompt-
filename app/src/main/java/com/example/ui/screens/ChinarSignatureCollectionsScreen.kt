@@ -92,7 +92,7 @@ fun ChinarSignatureCollectionsScreen(onClose: () -> Unit) {
         Box(
             Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 9.dp)
                 .clip(RoundedCornerShape(17.dp))
-                .background(Brush.linearGradient(listOf(Color(0xFF172A45), Color(0xFF49351C))))
+                .background(Brush.linearGradient(listOf(Color(0xFF21143D), Color(0xFF4A1D52), Color(0xFF49351C))))
                 .padding(15.dp)
         ) {
             Column {
@@ -160,15 +160,15 @@ private fun SignaturePromptCard(
 ) {
     Card(
         Modifier.fillMaxWidth().clickable(onClick = onToggle),
-        shape = RoundedCornerShape(15.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF151329)),
+        elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
     ) {
         Column(Modifier.padding(13.dp)) {
             Row(verticalAlignment = Alignment.Top) {
                 Box(
                     Modifier.size(44.dp).clip(RoundedCornerShape(12.dp))
-                        .background(Brush.linearGradient(listOf(Color(0xFF243B59), Color(0xFF9B7130)))),
+                        .background(Brush.linearGradient(listOf(Color(0xFF6D35B5), Color(0xFFB32D83), Color(0xFF9B7130)))),
                     contentAlignment = Alignment.Center
                 ) {
                     Text(if (prompt.collection == ChinarSignaturePromptData.MINIATURE_WORLDS) "08" else "12", fontSize = 14.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFFFFD27A))
