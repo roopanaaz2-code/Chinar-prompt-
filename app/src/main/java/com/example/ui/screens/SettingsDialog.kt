@@ -93,7 +93,7 @@ fun SettingsDialog(
             // Reading Progress Section
             Card(
                 shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = Color(0xFF19132F),
+                colors = CardDefaults.cardColors(containerColor = Color(0xFF19132F)),
                 border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF7048A0).copy(alpha = 0.55f)),
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -207,7 +207,7 @@ fun SettingsDialog(
             // Reduced Motion Switch
             Card(
                 shape = RoundedCornerShape(14.dp),
-                colors = CardDefaults.cardColors(containerColor = Color(0xFF19132F),
+                colors = CardDefaults.cardColors(containerColor = Color(0xFF19132F)),
                 border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF7048A0).copy(alpha = 0.55f)),
                 modifier = Modifier.fillMaxWidth()
             ) {
