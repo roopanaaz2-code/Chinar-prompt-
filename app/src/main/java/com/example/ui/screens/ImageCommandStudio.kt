@@ -165,7 +165,7 @@ private fun ImageCommandCard(
                     onClick = onCopyAndOpen,
                     modifier = Modifier.fillMaxWidth(),
                     contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp, vertical = 7.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFB8862B), contentColor = Color(0xFF17120A))
+                    colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF8C2BFF), contentColor = Color.White)
                 ) {
                     Icon(Icons.Default.ContentCopy, contentDescription = null, modifier = Modifier.size(15.dp))
                     Spacer(Modifier.width(5.dp))
