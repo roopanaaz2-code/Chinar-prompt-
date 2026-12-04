@@ -65,7 +65,7 @@ fun SettingsDialog(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = MaterialTheme.colorScheme.surface
+        containerColor = Color(0xFF090817)
     ) {
         Column(
             modifier = Modifier
@@ -79,7 +79,7 @@ fun SettingsDialog(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = "Reading Settings",
+                    text = "CHINAR SETTINGS",
                     style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                     color = MaterialTheme.colorScheme.onSurface
                 )
@@ -93,7 +93,7 @@ fun SettingsDialog(
             // Reading Progress Section
             Card(
                 shape = RoundedCornerShape(16.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+                colors = CardDefaults.cardColors(containerColor = Color(0xFF19132F),\n                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF7048A0).copy(alpha = 0.55f)),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(modifier = Modifier.padding(14.dp)) {
@@ -206,7 +206,7 @@ fun SettingsDialog(
             // Reduced Motion Switch
             Card(
                 shape = RoundedCornerShape(14.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+                colors = CardDefaults.cardColors(containerColor = Color(0xFF19132F),\n                border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF7048A0).copy(alpha = 0.55f)),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Row(
